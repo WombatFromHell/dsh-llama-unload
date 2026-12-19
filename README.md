@@ -14,14 +14,16 @@ reported as command errors; the response body is echoed (clipped to 500 chars).
 
 ## Status dot
 
-A green/red dot in the composer's ambient dock (beside the usage pills) tracks
+A green/red dot in the composer tool row beside the model selector tracks
 the current session's model against every configured llama-swap server. The
 model is matched via each server's `/models` list (OpenAI-style `data[].id`,
 which includes unloaded models); when a server serves it, the dot is green
 while that server's `/running` (`running[].model`) lists the model, red
 otherwise; unreachable, or UNLOADED for over 30 s, dims it to gray; hovering
 shows `LOADED`/`UNLOADED`/`UNREACHABLE` and the detected server address. A
-model no server lists is not a llama-swap model and hides the dot. Load state
+model no server lists is not a llama-swap model and hides the dot. The dot
+also stays hidden until the conversation has stats to display (the usage
+pills have something to show); no polling happens until then. Load state
 polls every 2.5 s, the server list every 60 s; polling pauses in background
 tabs and backs off while a server is down; the browser talks to llama-swap
 directly — llama-swap's default CORS policy is `*`, but if
