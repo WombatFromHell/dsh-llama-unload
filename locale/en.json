@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "llama-swap unload",
+    "description": "Adds an /unload command that unloads models on a llama-swap server. Configure named servers to unload on multiple hosts."
+  }
+}

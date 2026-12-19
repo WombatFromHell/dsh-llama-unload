@@ -1,0 +1,13 @@
+# dsh-llama-unload: one host-level row. The commands service is mounted
+# host-wide, so every preset sees /unload without restating preset trees.
+# Usual config home is ~/.dsh/plugins/dsh-llama-unload/config.yaml (generated
+# on first load); a `config:` block here overrides that file.
+- insert:
+    - id: llama-unload
+      name: 'dsh-llama-unload'
+      # Uncomment to override config.yaml from the patch layer instead:
+      # config:
+      #   default: http://127.0.0.1:9931
+      #   servers:
+      #     lab: http://127.0.0.1:9931
+      #     work: http://10.0.0.5:9931
