@@ -7,6 +7,7 @@
 import z from '@deepseek-ai/schemastery'
 import { DEFAULT_URL, resolveUrl, unload } from './lib/unload.js'
 import { mergeUserConfig } from './lib/user-config.js'
+import { statusInjection } from './lib/status-inject.js'
 export const Config = z.object({
   default: z.string(),
   servers: z.dict(z.string()),
@@ -16,6 +17,13 @@ export const inject = ['commands']
 
 export function apply(ctx, config = {}) {
   const settings = mergeUserConfig(config)
+
+  // Boot global consumed by client.js: the merged server config, so the
+  // status dot can match the session's model against every configured
+  // server instead of a hardcoded default.
+  ctx.on('webserver/index-inject', (table) => {
+    table.push(statusInjection(settings))
+  })
   ctx.effect(() =>
     ctx.commands.register({
       // CommandDefinitionId('...') is an identity brand (no runtime
